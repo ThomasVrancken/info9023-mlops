@@ -1,0 +1,15 @@
+[project]
+name = "kubeflow-pipeline"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.14"
+dependencies = [
+    "boto3>=1.44.23",
+    "matplotlib>=3.11.2",
+    "pandas>=3.1.2",
+    "pyarrow>=26.0.1",
+    "scikit-learn>=1.10.0",
+    "seaborn>=0.13.2",
+    "torch>=2.15.0",
+]

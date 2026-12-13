@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Iris ML API - Lab 4 Flask</title>
+    <style>
+        body {
+            font-family: system-ui, -apple-system, sans-serif;
+            max-width: 760px;
+            margin: 48px auto;
+            padding: 0 20px;
+            line-height: 1.6;
+            color: #1f2937;
+        }
+        h1 { color: #111827; }
+        code, pre {
+            background: #f3f4f6;
+            border-radius: 6px;
+            font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+        }
+        code { padding: 2px 6px; }
+        pre { padding: 14px; overflow-x: auto; }
+        .endpoint {
+            border: 1px solid #e5e7eb;
+            border-radius: 8px;
+            padding: 14px 18px;
+            margin-bottom: 14px;
+        }
+        .method {
+            display: inline-block;
+            font-weight: 700;
+            font-size: 0.85rem;
+            padding: 2px 8px;
+            border-radius: 4px;
+            margin-right: 8px;
+            background: #dbeafe;
+            color: #1e40af;
+        }
+    </style>
+</head>
+<body>
+    <h1>Welcome to the Iris Classifier Flask ML API</h1>
+    <p>
+        This service serves predictions from a scikit-learn <code>RandomForestClassifier</code>
+        trained on the Iris dataset (predicting <code>setosa</code>, <code>versicolor</code>, or <code>virginica</code>).
+    </p>
+
+    <h2>Available Endpoints</h2>
+
+    <div class="endpoint">
+        <span class="method">GET</span><code>/</code>
+        <p>Returns this welcome page rendered with Jinja2.</p>
+    </div>
+
+    <div class="endpoint">
+        <span class="method">POST</span><code>/predict</code>
+        <p>Accepts a JSON payload with Iris features and returns the predicted class.</p>
+        <pre>{"features": [5.1, 3.5, 1.4, 0.2]}</pre>
+        <p>Or using named fields:</p>
+        <pre>{"sepal_length": 5.1, "sepal_width": 3.5, "petal_length": 1.4, "petal_width": 0.2}</pre>
+    </div>
+
+    <div class="endpoint">
+        <span class="method">GET</span><code>/past_predictions</code>
+        <p>Returns a JSON list of all past predictions stored in memory.</p>
+    </div>
+
+    <div class="endpoint">
+        <span class="method">PUT</span><code>/past_predictions/&lt;id&gt;</code>
+        <p>Updates an existing past prediction by ID (accepts new <code>features</code>, <code>prediction</code>, or <code>class_name</code>).</p>
+    </div>
+</body>
+</html>
+
