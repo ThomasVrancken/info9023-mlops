@@ -1,0 +1,26 @@
+{
+    "Comment": "House Price Prediction ML Pipeline",
+    "StartAt": "DataIngestion",
+    "States": {
+        "DataIngestion": {
+            "Type": "Task",
+            "Resource": "arn:aws:lambda:us-east-1:000000000000:function:housing-ingest",
+            "Next": "Preprocessing"
+        },
+        "Preprocessing": {
+            "Type": "Task",
+            "Resource": "arn:aws:lambda:us-east-1:000000000000:function:housing-preprocess",
+            "Next": "Training"
+        },
+        "Training": {
+            "Type": "Task",
+            "Resource": "arn:aws:lambda:us-east-1:000000000000:function:housing-train",
+            "Next": "Evaluation"
+        },
+        "Evaluation": {
+            "Type": "Task",
+            "Resource": "arn:aws:lambda:us-east-1:000000000000:function:housing-evaluate",
+            "End": true
+        }
+    }
+}

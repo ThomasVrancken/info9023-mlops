@@ -1,0 +1,18 @@
+[project]
+name = "mlops-dashboard"
+version = "0.1.0"
+description = "Streamlit MLOps dashboard for data visualization and model inference"
+readme = "README.md"
+requires-python = ">=3.13"
+dependencies = [
+    "boto3>=1.35.0,<1.38.0",
+    "matplotlib>=3.11.2",
+    "numpy>=2.5.5",
+    "pandas>=3.1.2",
+    "pyarrow>=26.0.1",
+    "requests>=2.34.2",
+    "scikit-learn>=1.10.0",
+    "seaborn>=0.13.2",
+    "streamlit>=1.68.0",
+    "torch>=2.15.0",
+]
